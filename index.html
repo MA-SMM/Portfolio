@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.ALI — Social Media Manager & Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --bg-card: #111114;
+    --accent: #c8ff00;
+    --text-primary: #e8e8ec;
+    --text-secondary: #8a8a96;
+    --border: #2a2a32;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(10, 10, 12, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+  }
+
+  .logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .nav-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(200, 255, 0, 0.08);
+    border: 1px solid rgba(200, 255, 0, 0.2);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 50px 60px;
+    max-width: 900px;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-desc {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s, box-shadow 0.3s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(200, 255, 0, 0.25);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    padding: 14px 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--text-secondary);
+    background: rgba(255,255,255,0.03);
+  }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 0 50px 80px;
+  }
+
+  .stat {
+    background: var(--bg);
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -1px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 80px 50px;
+  }
+
+  .section-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 48px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0 50px;
+    max-width: calc(100% - 100px);
+  }
+
+  /* ── EXPERIENCE ── */
+  .experience-item {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 40px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .experience-item:last-child { border-bottom: none; }
+
+  .exp-meta {
+    position: relative;
+  }
+
+  .exp-role {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .exp-date {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .exp-company {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .exp-company a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--border);
+    transition: color 0.3s;
+  }
+
+  .exp-company a:hover { color: var(--accent); }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .exp-bullets li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  /* ── COMPETENCIES ── */
+  .competencies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .competency {
+    background: var(--bg);
+    padding: 32px;
+  }
+
+  .competency-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(200, 255, 0, 0.08);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 18px;
+  }
+
+  .competency h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .competency p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ── TOOLS ── */
+  .tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
+  }
+
+  .tool-tag {
+    padding: 10px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.3px;
+    transition: border-color 0.3s, color 0.3s;
+  }
+
+  .tool-tag:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+
+  /* ── CONTACT / CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: 100px 50px;
+  }
+
+  .cta-section .section-tag { margin-bottom: 12px; }
+
+  .cta-section h2 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .cta-section p {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 50px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 40px; }
+    .hero h1 { font-size: 36px; letter-spacing: -1px; }
+    .stats { grid-template-columns: repeat(2, 1fr); margin: 0 24px 60px; }
+    section { padding: 60px 24px; }
+    .experience-item { grid-template-columns: 1fr; gap: 16px; }
+    .competencies-grid { grid-template-columns: 1fr; }
+    .cta-section h2 { font-size: 30px; }
+    .section-title { font-size: 28px; }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    nav { position: static; background: var(--bg); }
+    .hero { min-height: auto; padding-top: 40px; }
+    .btn-primary, .btn-secondary { border: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">M<span>.</span>ALI</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-badge">Available for Opportunities</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-subtitle">Social Media Manager & Strategist</div>
+  <h1>Social Media<br>Manager <span>&</span><br>Strategist</h1>
+  <p class="hero-desc">Driving measurable growth through data-backed social strategies, influencer partnerships, and viral content — across Meta, TikTok, YouTube, Pinterest & Snapchat.</p>
+  <div class="hero-buttons">
+    <a href="/cdn-cgi/l/email-protection#026f776a636f6f6366636e6b637867676f2c33322c333b3b3b42656f636b6e2c616d6f" class="btn-primary">Get In Touch ↗</a>
+    <a href="https://linkedin.com/in/muhammad-ali-smm" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-number">70K+</div>
+    <div class="stat-label">Organic Instagram<br>Growth</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">30K+</div>
+    <div class="stat-label">YouTube Subscribers<br>Scaled</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">5+</div>
+    <div class="stat-label">Brands<br>Managed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">3+</div>
+    <div class="stat-label">Years of<br>Experience</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Career Journey</div>
+  <div class="section-title">Professional Experience</div>
+
+  <div class="experience-item">
+    <div class="exp-meta">
+      <div class="exp-role">Social Media Manager</div>
+      <div class="exp-date">Nov 2025 – Present</div>
+      <div class="exp-company">ZZ Technologies · <a href="https://zz-technologies.com" target="_blank">zz-technologies.com</a></div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Spearheading end-to-end social media strategy across multiple platforms to amplify brand visibility and engagement.</li>
+      <li>Developing data-driven content calendars and performance reports to optimize campaign ROI.</li>
+      <li>Coordinating influencer partnerships and UGC campaigns to accelerate audience growth.</li>
+    </ul>
+  </div>
+
+  <div class="experience-item">
+    <div class="exp-meta">
+      <div class="exp-role">Social Media Manager <span style="font-size:13px;color:var(--text-secondary);font-weight:400">(Promoted)</span></div>
+      <div class="exp-date">Jun 2024 – Nov 2025</div>
+      <div class="exp-company">Rankistan · <a href="https://www.rankistan.com" target="_blank">www.rankistan.com</a></div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Led growth on Meta, TikTok, YouTube, Pinterest & Snapchat via trend-led content and influencer collaborations.</li>
+      <li>Launched UGC-powered campaigns that increased ROI and boosted engagement.</li>
+      <li>Managed email campaigns with high open and conversion rates.</li>
+      <li>Directed UI/UX feedback loops for website optimization.</li>
+    </ul>
+  </div>
+
+  <div class="experience-item">
+    <div class="exp-meta">
+      <div class="exp-role">Social Media Strategist</div>
+      <div class="exp-date">Jan 2024 – Jun 2024</div>
+      <div class="exp-company">Rankistan · <a href="https://www.rankistan.com" target="_blank">www.rankistan.com</a></div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Developed social strategies and content calendars for 5+ brands, aligning with growth KPIs.</li>
+      <li>Scaled online communities by managing DMs, customer touchpoints, and interactive campaigns.</li>
+      <li>Enhanced campaign quality by preparing structured briefs for creative and ad teams.</li>
+    </ul>
+  </div>
+
+  <div class="experience-item">
+    <div class="exp-meta">
+      <div class="exp-role">Marketing Executive</div>
+      <div class="exp-date">May 2023 – Jan 2024</div>
+      <div class="exp-company">Al-Fatah · <a href="https://www.alfatah.pk" target="_blank">www.alfatah.pk</a></div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Led social media analytics tracking and monthly marketing reviews to guide strategy.</li>
+      <li>Directed merchandise shoots and crafted captions, hashtags, and campaign visuals.</li>
+      <li>Drove collaborations with global brands including L'Oréal, Hush Puppies, Remington, and Philips.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPETENCIES -->
+<section id="skills">
+  <div class="section-tag">What I Do</div>
+  <div class="section-title">Core Competencies</div>
+
+  <div class="competencies-grid">
+    <div class="competency">
+      <div class="competency-icon">📊</div>
+      <h3>Social Media Strategy</h3>
+      <p>End-to-end planning, content calendars, KPI tracking, and growth execution across all major platforms.</p>
+    </div>
+    <div class="competency">
+      <div class="competency-icon">🎯</div>
+      <h3>Campaign Management</h3>
+      <p>Performance-driven ad campaigns, A/B testing, budget optimization, and conversion tracking.</p>
+    </div>
+    <div class="competency">
+      <div class="competency-icon">🎬</div>
+      <h3>Content Creation</h3>
+      <p>Trend-led reels, UGC campaigns, viral content scripting, and creative direction for branded shoots.</p>
+    </div>
+    <div class="competency">
+      <div class="competency-icon">🤝</div>
+      <h3>Influencer Marketing</h3>
+      <p>Outreach, negotiation, brief creation, collaboration management, and ROI measurement.</p>
+    </div>
+    <div class="competency">
+      <div class="competency-icon">📧</div>
+      <h3>Email Marketing</h3>
+      <p>Campaign design, segmentation, automation workflows, and conversion optimization.</p>
+    </div>
+    <div class="competency">
+      <div class="competency-icon">📈</div>
+      <h3>Analytics & Reporting</h3>
+      <p>Data analysis, performance dashboards, audience insights, and actionable reporting.</p>
+    </div>
+  </div>
+
+  <div class="tools-row">
+    <div class="tool-tag">Instagram</div>
+    <div class="tool-tag">TikTok</div>
+    <div class="tool-tag">YouTube</div>
+    <div class="tool-tag">Facebook</div>
+    <div class="tool-tag">Pinterest</div>
+    <div class="tool-tag">Snapchat</div>
+    <div class="tool-tag">Meta Ads</div>
+    <div class="tool-tag">Google Analytics</div>
+    <div class="tool-tag">Canva</div>
+    <div class="tool-tag">CapCut</div>
+    <div class="tool-tag">Mailchimp</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-tag">Let's Connect</div>
+  <h2>Ready to Collaborate?</h2>
+  <p>Whether you need a growth-focused social media strategy or a complete campaign overhaul — let's talk.</p>
+  <div class="cta-buttons">
+    <a href="/cdn-cgi/l/email-protection#c1acb4a9a0acaca0a5a0ada8a0bba4a4aceff0f1eff0f8f8f881a6aca0a8adefa2aeac" class="btn-primary">Send an Email ↗</a>
+    <a href="https://linkedin.com/in/muhammad-ali-smm" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+    <a href="tel:+923334566088" class="btn-secondary">Call ↗</a>
+ 
